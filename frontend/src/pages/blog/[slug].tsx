@@ -71,7 +71,10 @@ const BlogPost = ({blog, content, toc, relatedBlog, locale, host, siteSettings, 
           "@id": `${selfUrl}#article`,
           mainEntityOfPage: selfUrl,
           headline: blog.title,
-          description: blog.pagesSetting?.description || undefined,
+          description:
+            blog.seo?.metaDesc?.trim() ||
+            blog.pagesSetting?.description?.trim() ||
+            undefined,
           image: blog.featuredImage?.node?.sourceUrl || undefined,
           datePublished: blog.dateGmt ? `${blog.dateGmt}Z` : undefined,
           inLanguage: locale === "en" ? "en" : "de",
