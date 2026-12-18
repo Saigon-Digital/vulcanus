@@ -408,5 +408,7 @@ export async function getPost(slug: string) {
     variables: {
       databaseId: slug,
     },
+    // the server client outlives requests: a cached "no post" would 404 until restart
+    fetchPolicy: "no-cache",
   })
 }
